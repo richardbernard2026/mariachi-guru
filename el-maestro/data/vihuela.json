@@ -55,5 +55,100 @@
     "status": "confirmed",
     "spanish_terms": ["rasgueo", "apagón"],
     "notes": ""
+  },
+  {
+    "id": "vihuela-son-g",
+    "instrument": "vihuela",
+    "style": "son_jalisciense",
+    "key": "G",
+    "title": "Son Jalisciense en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Con mánico",
+      "variant_beats": ["rasgueo", "arriba", "baja-suave"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": ["mánico", "contratiempo"],
+    "notes": ""
+  },
+  {
+    "id": "vihuela-huapango-g",
+    "instrument": "vihuela",
+    "style": "huapango",
+    "key": "G",
+    "title": "Huapango en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "arriba"],
+      "variant_label": "Rasgueo doble",
+      "variant_beats": ["rasgueo", "arriba", "rasgueo"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "advanced",
+    "status": "needs_source",
+    "spanish_terms": ["rasgueo", "mánico"],
+    "notes": ""
+  },
+  {
+    "id": "vihuela-jarabe-g",
+    "instrument": "vihuela",
+    "style": "jarabe",
+    "key": "G",
+    "title": "Jarabe en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Variante",
+      "variant_beats": ["rasgueo", "baja-suave", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": ["compás", "mánico"],
+    "notes": ""
+  },
+  {
+    "id": "vihuela-jarocho-g",
+    "instrument": "vihuela",
+    "style": "jarocho",
+    "key": "G",
+    "title": "Jarocho en Sol",
+    "time_signature": "6/8",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave", "baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Con rasgueo",
+      "variant_beats": ["rasgueo", "arriba", "baja-suave", "rasgueo", "arriba", "baja-suave"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "advanced",
+    "status": "needs_source",
+    "spanish_terms": ["rasgueo", "contratiempo"],
+    "notes": ""
+  },
+  {
+    "id": "vihuela-lenta-g",
+    "instrument": "vihuela",
+    "style": "lenta",
+    "key": "G",
+    "title": "Lenta en Sol",
+    "time_signature": "4/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "baja-suave", "arriba", "arriba"],
+      "variant_label": "Con apagón",
+      "variant_beats": ["baja-fuerte", "apagón", "baja-suave", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "beginner",
+    "status": "needs_source",
+    "spanish_terms": ["apagón", "mánico"],
+    "notes": ""
   }
 ]

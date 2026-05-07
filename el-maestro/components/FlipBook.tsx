@@ -15,7 +15,7 @@ export default function FlipBook({ pages }: Props) {
   if (pages.length === 0) {
     return (
       <View style={styles.empty}>
-        <Text style={styles.emptyText}>No hay páginas disponibles</Text>
+        <Text style={styles.emptyText}>No pages available</Text>
       </View>
     );
   }

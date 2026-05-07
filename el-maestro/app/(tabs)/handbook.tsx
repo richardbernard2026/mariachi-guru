@@ -22,9 +22,9 @@ interface Instrument {
 const INSTRUMENTS: Instrument[] = [
   { key: 'guitarron', label: 'Guitarrón', icon: '🎸', pages: guitarronPages as HandbookPage[] },
   { key: 'vihuela', label: 'Vihuela', icon: '🪕', pages: vihujelaPages as HandbookPage[] },
-  { key: 'guitar', label: 'Guitarra', icon: '🎸', pages: guitarPages as HandbookPage[] },
-  { key: 'violin', label: 'Violín', icon: '🎻', pages: violinPages as HandbookPage[] },
-  { key: 'trumpet', label: 'Trompeta', icon: '🎺', pages: trumpetPages as HandbookPage[] },
+  { key: 'guitar', label: 'Guitar', icon: '🎸', pages: guitarPages as HandbookPage[] },
+  { key: 'violin', label: 'Violin', icon: '🎻', pages: violinPages as HandbookPage[] },
+  { key: 'trumpet', label: 'Trumpet', icon: '🎺', pages: trumpetPages as HandbookPage[] },
 ];
 
 export default function HandbookScreen() {

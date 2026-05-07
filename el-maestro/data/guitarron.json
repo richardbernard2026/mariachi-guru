@@ -55,5 +55,100 @@
     "status": "confirmed",
     "spanish_terms": ["apagón", "contratiempo"],
     "notes": ""
+  },
+  {
+    "id": "guitarron-son-g",
+    "instrument": "guitarron",
+    "style": "son_jalisciense",
+    "key": "G",
+    "title": "Son Jalisciense en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Contratiempo",
+      "variant_beats": ["baja-fuerte", "baja-fuerte", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": ["contratiempo", "bordón"],
+    "notes": ""
+  },
+  {
+    "id": "guitarron-huapango-g",
+    "instrument": "guitarron",
+    "style": "huapango",
+    "key": "G",
+    "title": "Huapango en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "arriba"],
+      "variant_label": "Sincopado",
+      "variant_beats": ["baja-fuerte", "baja-suave", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "advanced",
+    "status": "needs_source",
+    "spanish_terms": ["contratiempo", "rasgueo"],
+    "notes": ""
+  },
+  {
+    "id": "guitarron-jarabe-g",
+    "instrument": "guitarron",
+    "style": "jarabe",
+    "key": "G",
+    "title": "Jarabe en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Variante",
+      "variant_beats": ["baja-fuerte", "baja-fuerte", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": ["compás", "bordón"],
+    "notes": ""
+  },
+  {
+    "id": "guitarron-jarocho-g",
+    "instrument": "guitarron",
+    "style": "jarocho",
+    "key": "G",
+    "title": "Jarocho en Sol",
+    "time_signature": "6/8",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave", "baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Estilo básico",
+      "variant_beats": ["baja-fuerte", "arriba", "arriba", "baja-fuerte", "arriba", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "advanced",
+    "status": "needs_source",
+    "spanish_terms": ["rasgueo", "contratiempo"],
+    "notes": ""
+  },
+  {
+    "id": "guitarron-lenta-g",
+    "instrument": "guitarron",
+    "style": "lenta",
+    "key": "G",
+    "title": "Lenta en Sol",
+    "time_signature": "4/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "baja-suave", "arriba", "arriba"],
+      "variant_label": "Con apagón",
+      "variant_beats": ["baja-fuerte", "apagón", "baja-suave", "arriba"]
+    },
+    "tools": ["pattern_player"],
+    "difficulty": "beginner",
+    "status": "needs_source",
+    "spanish_terms": ["apagón", "bordón"],
+    "notes": ""
   }
 ]

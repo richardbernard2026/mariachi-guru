@@ -1,0 +1,47 @@
+[
+  {
+    "id": "violin-ranchera",
+    "instrument": "violin",
+    "style": "ranchera",
+    "title": "Ranchera — Violín",
+    "time_signature": "3/4",
+    "role": "lead",
+    "technique_cards": ["ornaments", "mordents", "slides"],
+    "staff_notation_image": "violin_ranchera_phrase1.png",
+    "tools": ["pattern_player", "pitch_analysis"],
+    "difficulty": "intermediate",
+    "status": "confirmed",
+    "spanish_terms": ["adorno", "jalado"],
+    "notes": ""
+  },
+  {
+    "id": "violin-polka",
+    "instrument": "violin",
+    "style": "polka",
+    "title": "Polka — Violín",
+    "time_signature": "2/4",
+    "role": "lead",
+    "technique_cards": [],
+    "staff_notation_image": "",
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": [],
+    "notes": ""
+  },
+  {
+    "id": "violin-bolero",
+    "instrument": "violin",
+    "style": "bolero",
+    "title": "Bolero — Violín",
+    "time_signature": "4/4",
+    "role": "lead",
+    "technique_cards": [],
+    "staff_notation_image": "",
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": [],
+    "notes": ""
+  }
+]

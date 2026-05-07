@@ -1,0 +1,59 @@
+[
+  {
+    "id": "guitar-ranchera-g",
+    "instrument": "guitar",
+    "style": "ranchera",
+    "key": "G",
+    "title": "Ranchera en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "baja-suave"],
+      "variant_label": "Con golpe",
+      "variant_beats": ["baja-fuerte", "arriba", "apagón"]
+    },
+    "tools": ["pattern_player", "rhythm_analysis"],
+    "difficulty": "beginner",
+    "status": "confirmed",
+    "spanish_terms": ["golpe", "rasgueo"],
+    "notes": ""
+  },
+  {
+    "id": "guitar-polka-g",
+    "instrument": "guitar",
+    "style": "polka",
+    "key": "G",
+    "title": "Polka en Sol",
+    "time_signature": "2/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba"],
+      "variant_label": "Sincopado",
+      "variant_beats": ["baja-fuerte", "baja-suave"]
+    },
+    "tools": ["pattern_player", "rhythm_analysis"],
+    "difficulty": "beginner",
+    "status": "confirmed",
+    "spanish_terms": ["contratiempo", "compás"],
+    "notes": ""
+  },
+  {
+    "id": "guitar-bolero-g",
+    "instrument": "guitar",
+    "style": "bolero",
+    "key": "G",
+    "title": "Bolero en Sol",
+    "time_signature": "4/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "baja-suave", "arriba", "arriba"],
+      "variant_label": "Romántico",
+      "variant_beats": ["baja-fuerte", "apagón", "arriba", "baja-suave"]
+    },
+    "tools": ["pattern_player", "rhythm_analysis"],
+    "difficulty": "intermediate",
+    "status": "confirmed",
+    "spanish_terms": ["apagón", "bordón"],
+    "notes": ""
+  }
+]

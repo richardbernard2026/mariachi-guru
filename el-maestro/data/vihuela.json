@@ -1,0 +1,59 @@
+[
+  {
+    "id": "vihuela-ranchera-g",
+    "instrument": "vihuela",
+    "style": "ranchera",
+    "key": "G",
+    "title": "Ranchera en Sol",
+    "time_signature": "3/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba", "arriba"],
+      "variant_label": "Con mánico",
+      "variant_beats": ["rasgueo", "arriba", "arriba"]
+    },
+    "tools": ["pattern_player", "rhythm_analysis"],
+    "difficulty": "beginner",
+    "status": "confirmed",
+    "spanish_terms": ["mánico", "rasgueo"],
+    "notes": ""
+  },
+  {
+    "id": "vihuela-polka-g",
+    "instrument": "vihuela",
+    "style": "polka",
+    "key": "G",
+    "title": "Polka en Sol",
+    "time_signature": "2/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "arriba"],
+      "variant_label": "Staccato",
+      "variant_beats": ["baja-fuerte", "apagón"]
+    },
+    "tools": ["pattern_player", "rhythm_analysis"],
+    "difficulty": "beginner",
+    "status": "confirmed",
+    "spanish_terms": ["compás", "mánico"],
+    "notes": ""
+  },
+  {
+    "id": "vihuela-bolero-g",
+    "instrument": "vihuela",
+    "style": "bolero",
+    "key": "G",
+    "title": "Bolero en Sol",
+    "time_signature": "4/4",
+    "strum_pattern": {
+      "type": "icon_arrows",
+      "beats": ["baja-fuerte", "baja-suave", "arriba", "baja-suave"],
+      "variant_label": "Con rasgueo",
+      "variant_beats": ["rasgueo", "baja-suave", "arriba", "apagón"]
+    },
+    "tools": ["pattern_player", "rhythm_analysis"],
+    "difficulty": "intermediate",
+    "status": "confirmed",
+    "spanish_terms": ["rasgueo", "apagón"],
+    "notes": ""
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "trumpet-ranchera",
+    "instrument": "trumpet",
+    "style": "ranchera",
+    "title": "Ranchera — Trompeta",
+    "time_signature": "3/4",
+    "role": "lead",
+    "technique_cards": ["tonguing", "vibrato"],
+    "staff_notation_image": "trumpet_ranchera_phrase1.png",
+    "tools": ["pattern_player", "pitch_analysis"],
+    "difficulty": "intermediate",
+    "status": "confirmed",
+    "spanish_terms": ["adorno", "remate"],
+    "notes": ""
+  },
+  {
+    "id": "trumpet-polka",
+    "instrument": "trumpet",
+    "style": "polka",
+    "title": "Polka — Trompeta",
+    "time_signature": "2/4",
+    "role": "lead",
+    "technique_cards": [],
+    "staff_notation_image": "",
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": [],
+    "notes": ""
+  },
+  {
+    "id": "trumpet-bolero",
+    "instrument": "trumpet",
+    "style": "bolero",
+    "title": "Bolero — Trompeta",
+    "time_signature": "4/4",
+    "role": "lead",
+    "technique_cards": [],
+    "staff_notation_image": "",
+    "tools": ["pattern_player"],
+    "difficulty": "intermediate",
+    "status": "needs_source",
+    "spanish_terms": [],
+    "notes": ""
+  }
+]

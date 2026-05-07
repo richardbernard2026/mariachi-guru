@@ -1,0 +1,18 @@
+export const TERMS: Record<string, string> = {
+  contratiempo: 'Off-beat rhythm — the accent lands between the main beats',
+  apagón: 'Mute stroke — dampen the strings immediately after strumming',
+  rasgueo: 'Flamenco-style fan strum using individual fingers in sequence',
+  mánico: 'The strumming technique and arm motion of the vihuela player',
+  adorno: 'Ornament — a decorative musical flourish added to a melody note',
+  jalado: 'A pulled or sliding bow stroke producing an expressive legato phrase',
+  baja: 'Downstroke — moving the pick or hand downward across the strings',
+  arriba: 'Upstroke — moving the pick or hand upward across the strings',
+  compás: 'Rhythmic beat or measure — the underlying pulse of the music',
+  son: 'A lively traditional Mexican genre with syncopated rhythm and regional variants',
+  golpe: 'Percussive tap on the guitar body used for rhythmic emphasis',
+  bordón: 'The bass strings of the guitarrón that provide the low foundation',
+  mordente: 'A rapid ornamental flip between two adjacent notes (mordent)',
+  remate: 'A cadential ending phrase that signals the close of a section',
+  primera: 'First position or lead voice in the mariachi ensemble harmony',
+  segunda: 'Second harmonic voice harmonizing a third below the primera',
+};

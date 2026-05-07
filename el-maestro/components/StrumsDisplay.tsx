@@ -1,6 +1,6 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-export type BeatType = 'baja-fuerte' | 'baja-suave' | 'arriba' | 'apagón' | 'rasgueo';
+export type BeatType = 'pluck' | 'bass' | 'down' | 'up' | 'apagón' | 'rasgueo';
 
 interface Props {
   beats: BeatType[];
@@ -9,34 +9,30 @@ interface Props {
 }
 
 const BEAT_ICONS: Record<BeatType, { symbol: string; color: string; size: number }> = {
-  'baja-fuerte': { symbol: '⬇', color: '#e8c27a', size: 32 },
-  'baja-suave': { symbol: '↓', color: '#a87c4a', size: 28 },
-  arriba: { symbol: '⬆', color: '#7ab8e8', size: 28 },
-  apagón: { symbol: '✋', color: '#c84040', size: 26 },
+  pluck:   { symbol: '⬇', color: '#e8c27a', size: 32 },
+  bass:    { symbol: '⬇', color: '#e8c27a', size: 32 },
+  down:    { symbol: '↓', color: '#a87c4a', size: 28 },
+  up:      { symbol: '⬆', color: '#7ab8e8', size: 28 },
+  apagón:  { symbol: '✋', color: '#c84040', size: 26 },
   rasgueo: { symbol: '🖐', color: '#a87c4a', size: 26 },
 };
 
 const BEAT_LABELS: Record<BeatType, string> = {
-  'baja-fuerte': 'Down', // overridden to "Bass" for guitarron below
-  'baja-suave': 'Soft',
-  arriba: 'Up',
-  apagón: 'Mute',
+  pluck:   'Pluck',
+  bass:    'Bass',
+  down:    'Down',
+  up:      'Up',
+  apagón:  'Mute',
   rasgueo: 'Fan',
 };
 
-function getBeatLabel(beat: BeatType, instrument: string | undefined): string {
-  if (beat === 'baja-fuerte' && instrument === 'guitarron') return 'Bass';
-  return BEAT_LABELS[beat];
-}
-
-export default function StrumsDisplay({ beats, label, instrument }: Props) {
+export default function StrumsDisplay({ beats, label, instrument: _instrument }: Props) {
   return (
     <View style={styles.container}>
       {label ? <Text style={styles.rowLabel}>{label}</Text> : null}
       <View style={styles.row}>
         {beats.map((beat, index) => {
           const icon = BEAT_ICONS[beat];
-          const beatLabel = getBeatLabel(beat, instrument);
           return (
             <TouchableOpacity
               key={index}
@@ -47,7 +43,7 @@ export default function StrumsDisplay({ beats, label, instrument }: Props) {
               <Text style={[styles.beatIcon, { fontSize: icon.size, color: icon.color }]}>
                 {icon.symbol}
               </Text>
-              <Text style={styles.beatLabel}>{beatLabel}</Text>
+              <Text style={styles.beatLabel}>{BEAT_LABELS[beat]}</Text>
               <Text style={styles.beatNumber}>{index + 1}</Text>
             </TouchableOpacity>
           );
@@ -72,6 +68,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     alignItems: 'center',
+    flexWrap: 'wrap',
   },
   beatCell: {
     alignItems: 'center',

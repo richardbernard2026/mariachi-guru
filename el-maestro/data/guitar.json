@@ -8,14 +8,13 @@
     "time_signature": "3/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Con apagón",
-      "variant_beats": ["baja-fuerte", "arriba", "apagón"]
+      "beats": ["bass", "down", "down"],
+      "contratiempo": ["bass", "down", "bass", "down"]
     },
-    "tools": ["pattern_player", "rhythm_analysis"],
+    "tools": ["pattern_player"],
     "difficulty": "beginner",
     "status": "confirmed",
-    "spanish_terms": ["golpe", "rasgueo"],
+    "spanish_terms": ["rasgueo", "contratiempo"],
     "notes": ""
   },
   {
@@ -27,14 +26,13 @@
     "time_signature": "2/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba"],
-      "variant_label": "Sincopado",
-      "variant_beats": ["baja-fuerte", "baja-suave"]
+      "beats": ["bass", "down"],
+      "contratiempo": null
     },
-    "tools": ["pattern_player", "rhythm_analysis"],
+    "tools": ["pattern_player"],
     "difficulty": "beginner",
     "status": "confirmed",
-    "spanish_terms": ["contratiempo", "compás"],
+    "spanish_terms": ["contratiempo"],
     "notes": ""
   },
   {
@@ -46,14 +44,13 @@
     "time_signature": "4/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "baja-suave", "arriba", "arriba"],
-      "variant_label": "Romántico",
-      "variant_beats": ["baja-fuerte", "apagón", "arriba", "baja-suave"]
+      "beats": ["down", "down", "down", "down"],
+      "contratiempo": null
     },
-    "tools": ["pattern_player", "rhythm_analysis"],
+    "tools": ["pattern_player"],
     "difficulty": "intermediate",
     "status": "confirmed",
-    "spanish_terms": ["apagón", "bordón"],
+    "spanish_terms": ["apagón"],
     "notes": ""
   },
   {
@@ -62,18 +59,17 @@
     "style": "son_jalisciense",
     "key": "G",
     "title": "Son Jalisciense en Sol",
-    "time_signature": "3/4",
+    "time_signature": "6/8",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Variante",
-      "variant_beats": ["baja-fuerte", "baja-fuerte", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "intermediate",
     "status": "needs_source",
-    "spanish_terms": ["contratiempo", "bordón"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "guitar-huapango-g",
@@ -84,15 +80,14 @@
     "time_signature": "3/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "arriba"],
-      "variant_label": "Sincopado",
-      "variant_beats": ["baja-fuerte", "baja-suave", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "advanced",
     "status": "needs_source",
-    "spanish_terms": ["contratiempo", "rasgueo"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "guitar-jarabe-g",
@@ -100,18 +95,17 @@
     "style": "jarabe",
     "key": "G",
     "title": "Jarabe en Sol",
-    "time_signature": "3/4",
+    "time_signature": "6/8",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Variante",
-      "variant_beats": ["baja-fuerte", "baja-fuerte", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "intermediate",
     "status": "needs_source",
-    "spanish_terms": ["compás", "rasgueo"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "guitar-jarocho-g",
@@ -122,15 +116,14 @@
     "time_signature": "6/8",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave", "baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Estilo básico",
-      "variant_beats": ["baja-fuerte", "arriba", "arriba", "baja-fuerte", "arriba", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "advanced",
     "status": "needs_source",
-    "spanish_terms": ["rasgueo", "contratiempo"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "guitar-lenta-g",
@@ -141,14 +134,13 @@
     "time_signature": "4/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "baja-suave", "arriba", "arriba"],
-      "variant_label": "Con apagón",
-      "variant_beats": ["baja-fuerte", "apagón", "baja-suave", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "beginner",
     "status": "needs_source",
-    "spanish_terms": ["apagón", "bordón"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   }
 ]

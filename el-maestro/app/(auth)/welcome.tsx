@@ -35,21 +35,21 @@ export default function WelcomeScreen() {
           style={styles.primaryButton}
           onPress={() => router.push('/(auth)/signup')}
         >
-          <Text style={styles.primaryButtonText}>Crear Cuenta</Text>
+          <Text style={styles.primaryButtonText}>Create Account</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.secondaryButton}
           onPress={() => router.push('/(auth)/login')}
         >
-          <Text style={styles.secondaryButtonText}>Iniciar Sesión</Text>
+          <Text style={styles.secondaryButtonText}>Sign In</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.ghostButton}
           onPress={() => router.replace('/(tabs)/handbook')}
         >
-          <Text style={styles.ghostButtonText}>Explorar sin cuenta</Text>
+          <Text style={styles.ghostButtonText}>Explore without account</Text>
         </TouchableOpacity>
       </View>
     </View>

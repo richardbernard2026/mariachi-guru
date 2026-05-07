@@ -4,7 +4,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>🎺 El Maestro</Text>
-      <Text style={styles.sub}>Tu escuela de mariachi</Text>
+      <Text style={styles.sub}>Your school of mariachi</Text>
     </View>
   );
 }

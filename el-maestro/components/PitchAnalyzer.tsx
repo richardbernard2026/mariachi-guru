@@ -165,9 +165,10 @@ export default function PitchAnalyzer({ pageId: _pageId }: Props) {
   }, [stopAll]);
 
   function getTuning(cents: number): { label: string; color: string } {
-    if (Math.abs(cents) <= 10) return { label: '✓  In Tune', color: '#4caf50' };
-    if (cents > 10) return { label: '▲  Sharp', color: '#ff9800' };
-    return { label: '▼  Flat', color: '#2196f3' };
+    const abs = Math.abs(cents);
+    if (abs <= 10) return { label: '✓  In Tune',                color: '#4caf50' };
+    if (abs <= 25) return { label: cents > 0 ? '▲  Sharp' : '▼  Flat', color: '#ffb300' };
+    return           { label: cents > 0 ? '▲  Sharp' : '▼  Flat', color: '#c84040' };
   }
 
   if (Platform.OS === 'android') {

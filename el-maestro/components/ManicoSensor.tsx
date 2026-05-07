@@ -2,7 +2,7 @@ import { Accelerometer } from 'expo-sensors';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-const UPDATE_INTERVAL_MS = 50;   // 20 Hz sensor polling
+const UPDATE_INTERVAL_MS = 17;   // ~60 Hz sensor polling
 const PEAK_THRESHOLD = 1.8;      // acceleration magnitude spike to count as a strum (g units)
 const MIN_STRUM_GAP_MS = 150;    // debounce — ignore peaks closer than this
 const INTERVAL_WINDOW = 6;       // rolling average over this many strum intervals
@@ -110,7 +110,7 @@ export default function ManicoSensor({ style }: Props) {
 
   function getIndicator(): { label: string; color: string; emoji: string } {
     switch (status) {
-      case 'in_rhythm': return { label: 'In Rhythm', color: '#4caf50', emoji: '✓' };
+      case 'in_rhythm': return { label: 'En Ritmo',  color: '#4caf50', emoji: '✓' };
       case 'too_fast':  return { label: 'Too Fast',  color: '#ff9800', emoji: '▲' };
       case 'too_slow':  return { label: 'Too Slow',  color: '#2196f3', emoji: '▼' };
       default:          return { label: 'Strum to begin…', color: '#a87c4a', emoji: '🪕' };

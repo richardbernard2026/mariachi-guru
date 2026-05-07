@@ -21,7 +21,7 @@ const ROLE_CARDS: RoleCard[] = [
   {
     role: 'student',
     icon: '🎓',
-    title: 'Estudiante',
+    title: 'Student',
     description: 'Learn mariachi styles, track your progress, and build your skills.',
   },
   {
@@ -33,7 +33,7 @@ const ROLE_CARDS: RoleCard[] = [
   {
     role: 'personal',
     icon: '🎵',
-    title: 'Uso Personal',
+    title: 'Personal',
     description: 'Explore styles and practice tools at your own pace, no ensemble needed.',
   },
 ];
@@ -50,8 +50,8 @@ export default function SignupScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>¿Cómo usarás El Maestro?</Text>
-      <Text style={styles.subheading}>Elige tu perfil para continuar</Text>
+      <Text style={styles.heading}>How will you use El Maestro?</Text>
+      <Text style={styles.subheading}>Choose your profile to continue</Text>
 
       <View style={styles.cards}>
         {ROLE_CARDS.map((card) => {
@@ -78,7 +78,7 @@ export default function SignupScreen() {
         onPress={handleContinue}
         disabled={!selected}
       >
-        <Text style={styles.continueButtonText}>Continuar</Text>
+        <Text style={styles.continueButtonText}>Continue</Text>
       </TouchableOpacity>
     </View>
   );

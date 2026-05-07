@@ -3,44 +3,48 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import ProgressBadge from '../../components/ProgressBadge';
 import { useAIProgress } from '../../hooks/useAIProgress';
 
-const INSTRUMENTS = ['guitarron', 'vihuela', 'guitar', 'violin', 'trumpet'] as const;
 const INSTRUMENT_LABELS: Record<string, string> = {
   guitarron: 'Guitarrón',
-  vihuela: 'Vihuela',
-  guitar: 'Guitar',
-  violin: 'Violin',
-  trumpet: 'Trumpet',
+  vihuela:   'Vihuela',
+  guitar:    'Guitar',
+  violin:    'Violin',
+  trumpet:   'Trumpet',
 };
-const STYLES = [
-  'ranchera', 'polka', 'bolero', 'son_jalisciense',
-  'huapango', 'jarabe', 'jarocho', 'lenta',
-] as const;
+
 const STYLE_LABELS: Record<string, string> = {
-  ranchera: 'Ranchera',
-  polka: 'Polka',
-  bolero: 'Bolero',
+  ranchera:       'Ranchera',
+  polka:          'Polka',
+  bolero:         'Bolero',
   son_jalisciense: 'Son Jalisciense',
-  huapango: 'Huapango',
-  jarabe: 'Jarabe',
-  jarocho: 'Jarocho',
-  lenta: 'Lenta',
+  huapango:       'Huapango',
+  jarabe:         'Jarabe',
+  jarocho:        'Jarocho',
+  lenta:          'Lenta',
 };
+
+const INSTRUMENT_ORDER = ['guitarron', 'vihuela', 'guitar', 'violin', 'trumpet'];
 
 export default function ProgressScreen() {
-  const { state, getLevel } = useAIProgress();
+  const { getSummary } = useAIProgress();
+  const { summaries, streak } = getSummary();
 
-  const hasAnyActivity = Object.keys(state.records).length > 0;
+  const byInstrument = INSTRUMENT_ORDER.reduce<Record<string, typeof summaries>>(
+    (acc, inst) => {
+      acc[inst] = summaries.filter((s) => s.instrument === inst);
+      return acc;
+    },
+    {},
+  );
+
+  const hasAnyActivity = summaries.length > 0;
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Text style={styles.heading}>Your Progress</Text>
 
-      {/* Streak banner */}
       <View style={styles.streakCard}>
-        <Text style={styles.streakNumber}>{state.streak}</Text>
-        <Text style={styles.streakLabel}>
-          {state.streak === 1 ? 'day streak' : 'day streak'} 🔥
-        </Text>
+        <Text style={styles.streakNumber}>{streak}</Text>
+        <Text style={styles.streakLabel}>day streak</Text>
       </View>
 
       {!hasAnyActivity && (
@@ -49,36 +53,26 @@ export default function ProgressScreen() {
         </Text>
       )}
 
-      {/* Per-instrument summaries */}
-      {INSTRUMENTS.map((inst) => {
-        const activeStyles = STYLES.filter((s) => {
-          const rec = state.records[`${inst}-${s}`];
-          return rec && rec.viewCount > 0;
-        });
-        if (activeStyles.length === 0) return null;
-
+      {INSTRUMENT_ORDER.map((inst) => {
+        const rows = byInstrument[inst];
+        if (!rows || rows.length === 0) return null;
         return (
           <View key={inst} style={styles.instrumentSection}>
             <Text style={styles.instrumentTitle}>{INSTRUMENT_LABELS[inst]}</Text>
-            {activeStyles.map((s) => {
-              const rec = state.records[`${inst}-${s}`]!;
-              const level = getLevel(inst, s);
-              return (
-                <View key={s} style={styles.styleRow}>
-                  <View style={styles.styleInfo}>
-                    <Text style={styles.styleName}>{STYLE_LABELS[s]}</Text>
-                    <Text style={styles.styleStats}>
-                      {rec.viewCount} view{rec.viewCount !== 1 ? 's' : ''}
-                      {rec.playCount > 0 ? `  ·  ${rec.playCount} plays` : ''}
-                      {rec.pitchSessions > 0
-                        ? `  ·  ${rec.avgPitchAccuracy}% pitch`
-                        : ''}
-                    </Text>
-                  </View>
-                  <ProgressBadge level={level} />
+            {rows.map((s) => (
+              <View key={s.key} style={styles.styleRow}>
+                <View style={styles.styleInfo}>
+                  <Text style={styles.styleName}>{STYLE_LABELS[s.style] ?? s.style}</Text>
+                  <Text style={styles.styleStats}>
+                    {s.timesViewed} view{s.timesViewed !== 1 ? 's' : ''}
+                    {s.plays > 0 ? `  ·  ${s.plays} play${s.plays !== 1 ? 's' : ''}` : ''}
+                    {s.daysActive > 0 ? `  ·  ${s.daysActive} day${s.daysActive !== 1 ? 's' : ''} active` : ''}
+                    {s.pitchAvg !== null ? `  ·  ${s.pitchAvg}% pitch` : ''}
+                  </Text>
                 </View>
-              );
-            })}
+                <ProgressBadge level={s.level} />
+              </View>
+            ))}
           </View>
         );
       })}

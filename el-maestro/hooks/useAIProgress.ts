@@ -1,213 +1,163 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'el_maestro_progress_v1';
-const STREAK_KEY = 'el_maestro_streak_v1';
+const STORAGE_KEY = 'el_maestro_progress_v2';
 
 export type Level = 'Principiante' | 'Intermedio' | 'Avanzado';
 
-export interface StyleRecord {
+interface StyleRecord {
+  times_viewed: number;
+  pattern_player_plays: number;
+  days_active: string[];   // ISO date strings, may contain duplicates
+  pitch_scores: number[];  // 0–100 per session
+}
+
+type ProgressData = Record<string, StyleRecord>; // key: `${instrument}-${style}`
+
+export interface StyleSummary {
+  key: string;
   instrument: string;
   style: string;
-  viewCount: number;
-  playCount: number;
-  pitchSessions: number;
-  avgPitchAccuracy: number; // 0–100
-  lastSeenDate: string;     // ISO date string
+  level: Level;
+  timesViewed: number;
+  plays: number;
+  daysActive: number;         // unique days count
+  pitchAvg: number | null;
 }
 
-interface StreakData {
-  lastActiveDate: string;
-  currentStreak: number;
-}
-
-export interface ProgressState {
-  records: Record<string, StyleRecord>; // key: `${instrument}-${style}`
+export interface Summary {
+  summaries: StyleSummary[];
   streak: number;
-  totalDaysActive: number;
-}
-
-function deriveLevel(record: StyleRecord): Level {
-  if (
-    record.pitchSessions >= 3 &&
-    record.avgPitchAccuracy > 85 &&
-    record.viewCount >= 3
-  ) return 'Avanzado';
-  if (
-    (record.pitchSessions >= 1 && record.avgPitchAccuracy > 60) ||
-    record.viewCount >= 3
-  ) return 'Intermedio';
-  return 'Principiante';
 }
 
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-async function loadState(): Promise<ProgressState> {
-  const [raw, streakRaw] = await Promise.all([
-    AsyncStorage.getItem(STORAGE_KEY),
-    AsyncStorage.getItem(STREAK_KEY),
-  ]);
-  const records: Record<string, StyleRecord> = raw ? JSON.parse(raw) : {};
-  const streakData: StreakData = streakRaw
-    ? JSON.parse(streakRaw)
-    : { lastActiveDate: '', currentStreak: 0 };
-
-  const today = todayISO();
-  let { currentStreak, lastActiveDate } = streakData;
-  const dayDiff =
-    lastActiveDate
-      ? Math.round(
-          (new Date(today).getTime() - new Date(lastActiveDate).getTime()) /
-            86400000,
-        )
-      : 999;
-
-  if (dayDiff === 0) {
-    // same day — no change
-  } else if (dayDiff === 1) {
-    currentStreak += 1;
-    await AsyncStorage.setItem(
-      STREAK_KEY,
-      JSON.stringify({ lastActiveDate: today, currentStreak }),
-    );
-  } else {
-    currentStreak = 1;
-    await AsyncStorage.setItem(
-      STREAK_KEY,
-      JSON.stringify({ lastActiveDate: today, currentStreak }),
-    );
-  }
-
-  const totalDaysActive = Object.values(records).reduce((acc, r) => {
-    // count unique dates across all records (approximation via viewCount)
-    return acc + (r.viewCount > 0 ? 1 : 0);
-  }, 0);
-
-  return { records, streak: currentStreak, totalDaysActive };
+function pitchAverage(scores: number[]): number | null {
+  if (scores.length === 0) return null;
+  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
 }
 
-async function saveRecords(records: Record<string, StyleRecord>): Promise<void> {
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+function deriveLevel(record: StyleRecord): Level {
+  const avg = pitchAverage(record.pitch_scores);
+  if (avg !== null && avg > 85 && record.pitch_scores.length >= 3) return 'Avanzado';
+  if (record.times_viewed >= 3 || (avg !== null && avg > 60)) return 'Intermedio';
+  return 'Principiante';
+}
+
+function computeStreak(allDays: string[]): number {
+  if (allDays.length === 0) return 0;
+  const unique = [...new Set(allDays)].sort().reverse();
+  const today = todayISO();
+  if (unique[0] !== today) return 0;
+  let streak = 1;
+  for (let i = 1; i < unique.length; i++) {
+    const diff = Math.round(
+      (new Date(unique[i - 1]).getTime() - new Date(unique[i]).getTime()) / 86400000,
+    );
+    if (diff === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+async function load(): Promise<ProgressData> {
+  const raw = await AsyncStorage.getItem(STORAGE_KEY);
+  return raw ? (JSON.parse(raw) as ProgressData) : {};
+}
+
+async function save(data: ProgressData): Promise<void> {
+  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function emptyRecord(): StyleRecord {
+  return { times_viewed: 0, pattern_player_plays: 0, days_active: [], pitch_scores: [] };
 }
 
 export function useAIProgress() {
-  const [state, setState] = useState<ProgressState>({
-    records: {},
-    streak: 0,
-    totalDaysActive: 0,
-  });
+  const [data, setData] = useState<ProgressData>({});
 
   useEffect(() => {
-    loadState().then(setState).catch(console.warn);
+    load().then(setData).catch(console.warn);
   }, []);
 
-  const recordView = useCallback(
-    async (instrument: string, style: string) => {
-      setState((prev) => {
-        const key = `${instrument}-${style}`;
-        const existing: StyleRecord = prev.records[key] ?? {
-          instrument,
-          style,
-          viewCount: 0,
-          playCount: 0,
-          pitchSessions: 0,
-          avgPitchAccuracy: 0,
-          lastSeenDate: '',
-        };
-        const updated: StyleRecord = {
-          ...existing,
-          viewCount: existing.viewCount + 1,
-          lastSeenDate: todayISO(),
-        };
-        const records = { ...prev.records, [key]: updated };
-        saveRecords(records).catch(console.warn);
-        return { ...prev, records };
-      });
-    },
-    [],
-  );
+  const recordView = useCallback((instrument: string, style: string) => {
+    setData((prev) => {
+      const key = `${instrument}-${style}`;
+      const rec = prev[key] ?? emptyRecord();
+      const updated: StyleRecord = {
+        ...rec,
+        times_viewed: rec.times_viewed + 1,
+        days_active: [...rec.days_active, todayISO()],
+      };
+      const next = { ...prev, [key]: updated };
+      save(next).catch(console.warn);
+      return next;
+    });
+  }, []);
 
-  const recordPlay = useCallback(
-    async (instrument: string, style: string) => {
-      setState((prev) => {
-        const key = `${instrument}-${style}`;
-        const existing: StyleRecord = prev.records[key] ?? {
-          instrument,
-          style,
-          viewCount: 0,
-          playCount: 0,
-          pitchSessions: 0,
-          avgPitchAccuracy: 0,
-          lastSeenDate: '',
-        };
-        const updated: StyleRecord = {
-          ...existing,
-          playCount: existing.playCount + 1,
-          lastSeenDate: todayISO(),
-        };
-        const records = { ...prev.records, [key]: updated };
-        saveRecords(records).catch(console.warn);
-        return { ...prev, records };
-      });
-    },
-    [],
-  );
+  const recordPlay = useCallback((instrument: string, style: string) => {
+    setData((prev) => {
+      const key = `${instrument}-${style}`;
+      const rec = prev[key] ?? emptyRecord();
+      const updated: StyleRecord = {
+        ...rec,
+        pattern_player_plays: rec.pattern_player_plays + 1,
+        days_active: [...rec.days_active, todayISO()],
+      };
+      const next = { ...prev, [key]: updated };
+      save(next).catch(console.warn);
+      return next;
+    });
+  }, []);
 
-  const recordPitchScore = useCallback(
-    async (instrument: string, style: string, accuracy: number) => {
-      setState((prev) => {
-        const key = `${instrument}-${style}`;
-        const existing: StyleRecord = prev.records[key] ?? {
-          instrument,
-          style,
-          viewCount: 0,
-          playCount: 0,
-          pitchSessions: 0,
-          avgPitchAccuracy: 0,
-          lastSeenDate: '',
-        };
-        const totalScore =
-          existing.avgPitchAccuracy * existing.pitchSessions + accuracy;
-        const newSessions = existing.pitchSessions + 1;
-        const updated: StyleRecord = {
-          ...existing,
-          pitchSessions: newSessions,
-          avgPitchAccuracy: Math.round(totalScore / newSessions),
-          lastSeenDate: todayISO(),
-        };
-        const records = { ...prev.records, [key]: updated };
-        saveRecords(records).catch(console.warn);
-        return { ...prev, records };
-      });
-    },
-    [],
-  );
+  const recordPitchScore = useCallback((instrument: string, style: string, score: number) => {
+    setData((prev) => {
+      const key = `${instrument}-${style}`;
+      const rec = prev[key] ?? emptyRecord();
+      const updated: StyleRecord = {
+        ...rec,
+        pitch_scores: [...rec.pitch_scores, score],
+        days_active: [...rec.days_active, todayISO()],
+      };
+      const next = { ...prev, [key]: updated };
+      save(next).catch(console.warn);
+      return next;
+    });
+  }, []);
 
   const getLevel = useCallback(
     (instrument: string, style: string): Level => {
-      const key = `${instrument}-${style}`;
-      const record = state.records[key];
-      if (!record) return 'Principiante';
-      return deriveLevel(record);
+      const rec = data[`${instrument}-${style}`];
+      return rec ? deriveLevel(rec) : 'Principiante';
     },
-    [state.records],
+    [data],
   );
 
-  const getRecord = useCallback(
-    (instrument: string, style: string): StyleRecord | null => {
-      return state.records[`${instrument}-${style}`] ?? null;
-    },
-    [state.records],
-  );
+  const getSummary = useCallback((): Summary => {
+    const summaries: StyleSummary[] = Object.entries(data)
+      .filter(([, rec]) => rec.times_viewed > 0)
+      .map(([key, rec]) => {
+        const [instrument, ...styleParts] = key.split('-');
+        const style = styleParts.join('-');
+        return {
+          key,
+          instrument,
+          style,
+          level: deriveLevel(rec),
+          timesViewed: rec.times_viewed,
+          plays: rec.pattern_player_plays,
+          daysActive: new Set(rec.days_active).size,
+          pitchAvg: pitchAverage(rec.pitch_scores),
+        };
+      });
 
-  return {
-    state,
-    recordView,
-    recordPlay,
-    recordPitchScore,
-    getLevel,
-    getRecord,
-  };
+    const allDays = Object.values(data).flatMap((r) => r.days_active);
+    const streak = computeStreak(allDays);
+
+    return { summaries, streak };
+  }, [data]);
+
+  return { recordView, recordPlay, recordPitchScore, getLevel, getSummary };
 }

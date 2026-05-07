@@ -13,8 +13,7 @@ import StrumsDisplay, { BeatType } from './StrumsDisplay';
 export interface StrumPattern {
   type: 'icon_arrows';
   beats: BeatType[];
-  variant_label?: string;
-  variant_beats?: BeatType[];
+  contratiempo: BeatType[] | null;
 }
 
 export interface HandbookPage {
@@ -92,12 +91,17 @@ export default function PageTemplate({ page }: Props) {
             label="Main"
             instrument={page.instrument}
           />
-          {page.strum_pattern.variant_beats && page.strum_pattern.variant_label ? (
-            <StrumsDisplay
-              beats={page.strum_pattern.variant_beats}
-              label={page.strum_pattern.variant_label}
-              instrument={page.instrument}
-            />
+          {page.strum_pattern.contratiempo ? (
+            <View style={styles.contratiempoBlock}>
+              <View style={styles.contratiempoHeader}>
+                <Text style={styles.sectionTitle}>Contratiempo</Text>
+                <InfoButton term="contratiempo" />
+              </View>
+              <StrumsDisplay
+                beats={page.strum_pattern.contratiempo}
+                instrument={page.instrument}
+              />
+            </View>
           ) : null}
         </View>
       ) : null}
@@ -146,7 +150,7 @@ export default function PageTemplate({ page }: Props) {
       ) : null}
 
       {/* Pattern player */}
-      <PatternPlayer pageId={page.id} />
+      <PatternPlayer pageId={page.id} style={page.style} />
 
       {page.notes ? <Text style={styles.notes}>{page.notes}</Text> : null}
     </ScrollView>
@@ -201,6 +205,15 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1.2,
     marginBottom: 8,
+  },
+  contratiempoBlock: {
+    marginTop: 12,
+  },
+  contratiempoHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 4,
   },
   termsRow: {
     flexDirection: 'row',

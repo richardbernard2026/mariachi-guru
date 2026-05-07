@@ -8,14 +8,13 @@
     "time_signature": "3/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "arriba"],
-      "variant_label": "Con mánico",
-      "variant_beats": ["rasgueo", "arriba", "arriba"]
+      "beats": ["bass", "down", "down"],
+      "contratiempo": ["bass", "down", "bass", "down"]
     },
-    "tools": ["pattern_player", "rhythm_analysis"],
+    "tools": ["pattern_player"],
     "difficulty": "beginner",
     "status": "confirmed",
-    "spanish_terms": ["mánico", "rasgueo"],
+    "spanish_terms": ["mánico", "rasgueo", "contratiempo"],
     "notes": ""
   },
   {
@@ -27,14 +26,13 @@
     "time_signature": "2/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba"],
-      "variant_label": "Staccato",
-      "variant_beats": ["baja-fuerte", "apagón"]
+      "beats": ["bass", "down"],
+      "contratiempo": null
     },
-    "tools": ["pattern_player", "rhythm_analysis"],
+    "tools": ["pattern_player"],
     "difficulty": "beginner",
     "status": "confirmed",
-    "spanish_terms": ["compás", "mánico"],
+    "spanish_terms": ["mánico"],
     "notes": ""
   },
   {
@@ -46,11 +44,10 @@
     "time_signature": "4/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "baja-suave", "arriba", "baja-suave"],
-      "variant_label": "Con rasgueo",
-      "variant_beats": ["rasgueo", "baja-suave", "arriba", "apagón"]
+      "beats": ["down", "down", "down", "down"],
+      "contratiempo": null
     },
-    "tools": ["pattern_player", "rhythm_analysis"],
+    "tools": ["pattern_player"],
     "difficulty": "intermediate",
     "status": "confirmed",
     "spanish_terms": ["rasgueo", "apagón"],
@@ -62,18 +59,17 @@
     "style": "son_jalisciense",
     "key": "G",
     "title": "Son Jalisciense en Sol",
-    "time_signature": "3/4",
+    "time_signature": "6/8",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Con mánico",
-      "variant_beats": ["rasgueo", "arriba", "baja-suave"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "intermediate",
     "status": "needs_source",
-    "spanish_terms": ["mánico", "contratiempo"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "vihuela-huapango-g",
@@ -84,15 +80,14 @@
     "time_signature": "3/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "arriba"],
-      "variant_label": "Rasgueo doble",
-      "variant_beats": ["rasgueo", "arriba", "rasgueo"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "advanced",
     "status": "needs_source",
-    "spanish_terms": ["rasgueo", "mánico"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "vihuela-jarabe-g",
@@ -100,18 +95,17 @@
     "style": "jarabe",
     "key": "G",
     "title": "Jarabe en Sol",
-    "time_signature": "3/4",
+    "time_signature": "6/8",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Variante",
-      "variant_beats": ["rasgueo", "baja-suave", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "intermediate",
     "status": "needs_source",
-    "spanish_terms": ["compás", "mánico"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "vihuela-jarocho-g",
@@ -122,15 +116,14 @@
     "time_signature": "6/8",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "arriba", "baja-suave", "baja-fuerte", "arriba", "baja-suave"],
-      "variant_label": "Con rasgueo",
-      "variant_beats": ["rasgueo", "arriba", "baja-suave", "rasgueo", "arriba", "baja-suave"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "advanced",
     "status": "needs_source",
-    "spanish_terms": ["rasgueo", "contratiempo"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   },
   {
     "id": "vihuela-lenta-g",
@@ -141,14 +134,13 @@
     "time_signature": "4/4",
     "strum_pattern": {
       "type": "icon_arrows",
-      "beats": ["baja-fuerte", "baja-suave", "arriba", "arriba"],
-      "variant_label": "Con apagón",
-      "variant_beats": ["baja-fuerte", "apagón", "baja-suave", "arriba"]
+      "beats": [],
+      "contratiempo": null
     },
     "tools": ["pattern_player"],
     "difficulty": "beginner",
     "status": "needs_source",
-    "spanish_terms": ["apagón", "mánico"],
-    "notes": ""
+    "spanish_terms": [],
+    "notes": "Content pending musician verification"
   }
 ]
